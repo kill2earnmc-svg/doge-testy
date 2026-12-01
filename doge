@@ -55,7 +55,12 @@ function DHW.setHop(on)
 end
 
 -- the spin reset ends with the same menu rejoin Eggzy uses: band reset (sent by the caller), then a teleport to a new server of this place
+function DHW.arm()
+    pcall(writefile, "DogeArmed.txt", tostring(os.time()))
+end
+
 function DHW.rejoin()
+    DHW.arm()
     game:GetService("TeleportService"):Teleport(game.PlaceId, player)
 end
 
@@ -2498,12 +2503,12 @@ local function ShindoInfSpin()
 					writefile(InfSpinsCount .. "/CountSpins.txt","0")
 					--local args = {[1] = "arenateleport",[2] = 5451410109}
 					--player.startevent:FireServer(unpack(args))
-					TS:Teleport(5451410109, player)
+					DHW.arm() TS:Teleport(5451410109, player)
 				elseif savegomainmenu then
 					notify("You will rejoin in order to save data")
 					wait(1)
 					writefile(InfSpinsCount .. "/CountSpins.txt","0")
-					TS:Teleport(game.PlaceId, player)
+					DHW.arm() TS:Teleport(game.PlaceId, player)
 				end
 			else
 				player.PlayerGui.Main.Customization.Codes.Text = [[WARNING:
